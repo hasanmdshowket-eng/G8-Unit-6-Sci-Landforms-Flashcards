@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Earth Geology Exam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* --- THEME: ACADEMIC GEOLOGY --- */
+        :root {
+            --earth-dark: #2c1a1d;
+            --magma: #b91c1c;
+            --ocean: #1e3a8a;
+            --crust: #d97706;
+            --font-main: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            /* Gradient: Core (Red) to Crust (Orange) to Ocean (Blue) */
+            background: linear-gradient(135deg, #1a0b0d 0%, #4a1d1f 40%, #1e3a8a 100%);
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            width: 95%;
+            max-width: 1200px;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Typography */
+        h1, h2, h3, p, input, button, table { font-family: var(--font-main); }
+
+        /* Inputs */
+        .academic-input {
+            width: 100%; padding: 14px;
+            border: 2px solid #9ca3af; border-radius: 6px;
+            font-size: 1.2rem; background: #f9fafb;
+            transition: all 0.3s;
+        }
+        .academic-input:focus {
+            border-color: var(--ocean);
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
+            outline: none; background: white;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to bottom, #1e3a8a, #172554);
+            color: white; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 0.05em; transition: transform 0.2s;
+            border: 1px solid #1e3a8a;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+
+        /* Reference Table Styling */
+        .ref-table {
+            width: 100%; border-collapse: collapse; font-size: 0.9rem;
+        }
+        .ref-table th {
+            background: #1e3a8a; color: white; padding: 8px; text-align: left;
+            border: 1px solid #1e3a8a;
+        }
+        .ref-table td {
+            border: 1px solid #d1d5db; padding: 8px; vertical-align: top;
+        }
+        .ref-table tr:nth-child(even) { background: #f3f4f6; }
+
+        /* Timers */
+        .timer-track { height: 8px; background: #e5e7eb; width: 100%; }
+        .timer-fill { height: 100%; background: var(--crust); transition: width 1s linear; }
+        .timer-critical { background: var(--magma); }
+
+        /* Animations */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+
+        @media print { .no-print { display: none; } .glass-panel { box-shadow: none; border: 1px solid #000; } }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="screen-start" class="glass-panel p-10 flex flex-col items-center justify-center text-center slide-up">
+        <div class="mb-8 border-b-2 border-slate-300 pb-6 w-full">
+            <i class="fas fa-globe-asia text-7xl text-blue-900 mb-4"></i>
+            <h1 class="text-5xl font-bold text-slate-800 mb-2">Earth Features & Tectonics</h1>
+            <h2 class="text-2xl text-amber-700">Grade 8 Interactive Assessment</h2>
+            <p class="text-gray-500 mt-2 italic">Based on Unit: Geological Dynamics & Reference Datasets</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-left w-full max-w-5xl items-center">
+            <div class="bg-slate-50 p-8 rounded-xl border border-slate-300 shadow-inner">
+                <h3 class="font-bold text-slate-800 mb-4 text-xl border-b border-slate-300 pb-2">
+                    <i class="fas fa-file-contract mr-2"></i>Exam Instructions
+                </h3>
+                <ul class="space-y-3 text-lg text-gray-700">
+                    <li><i class="fas fa-clock text-blue-700 w-6"></i> <strong>Total Time:</strong> 15 Minutes</li>
+                    <li><i class="fas fa-hourglass-half text-blue-700 w-6"></i> <strong>Pacing:</strong> 45 Seconds per Question</li>
+                    <li><i class="fas fa-database text-blue-700 w-6"></i> <strong>Reference Data:</strong> Use the "Show Data" button to find answers for specific tectonic questions.</li>
+                    <li><i class="fas fa-forward text-blue-700 w-6"></i> <strong>Navigation:</strong> Auto-advance active.</li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 text-lg">Student Name (ชื่อ-นามสกุล)</label>
+                    <input type="text" id="studentName" class="academic-input" placeholder="Enter Full Name">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 text-lg">Student Number (เลขที่)</label>
+                    <input type="text" id="studentID" class="academic-input" placeholder="e.g., 802">
+                </div>
+                <button onclick="startExam()" class="btn w-full py-4 rounded-lg text-xl shadow-xl mt-4">
+                    Begin Examination <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: EXAM INTERFACE -->
+    <div id="screen-exam" class="glass-panel hidden">
+        <!-- Top Bar -->
+        <div class="bg-slate-800 text-white p-4 flex justify-between items-center z-10 shadow-md">
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                    <span class="text-xs text-amber-400 uppercase tracking-widest">Question</span>
+                    <span class="text-2xl font-bold text-white">
+                        <span id="q-current">1</span><span class="text-slate-400 text-lg" id="q-total">/20</span>
+                    </span>
+                </div>
+                <div class="h-8 w-px bg-slate-600 mx-2"></div>
+                <div class="bg-slate-700 px-4 py-1 rounded text-sm font-bold border border-slate-600">
+                    <span id="q-category">General Knowledge</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-amber-400">Q-Timer</div>
+                    <div id="timer-q" class="text-3xl font-mono font-bold text-white">00:45</div>
+                </div>
+                <div class="text-right border-l border-slate-600 pl-6">
+                    <div class="text-[10px] uppercase text-amber-400">Total Time</div>
+                    <div id="timer-global" class="text-xl font-mono text-white">15:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Bar -->
+        <div class="timer-track">
+            <div id="timer-bar" class="timer-fill w-full"></div>
+        </div>
+
+        <!-- Main Content (Split View) -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- Left: Question & Input -->
+            <div class="flex-1 p-8 md:p-12 overflow-y-auto bg-slate-50 relative flex flex-col justify-center">
+                <!-- Flashcard Visual -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 mb-8 min-h-[200px] flex items-center justify-center text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-blue-900"></div>
+                    <h2 id="q-text" class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug z-10">
+                        Loading...
+                    </h2>
+                    <i class="fas fa-quote-right absolute bottom-4 right-4 text-6xl text-slate-100 -z-0"></i>
+                </div>
+
+                <!-- Input -->
+                <div class="w-full max-w-2xl mx-auto">
+                    <label class="block text-sm font-bold text-slate-500 uppercase mb-2">Your Answer</label>
+                    <input type="text" id="answer-input" class="academic-input border-blue-300" placeholder="Type answer here..." autocomplete="off">
+                    <div class="flex justify-between mt-6">
+                        <button onclick="toggleReference()" class="text-blue-700 font-bold hover:underline text-sm">
+                            <i class="fas fa-table mr-1"></i> Open Reference Data
+                        </button>
+                        <button onclick="nextQuestion()" class="btn py-3 px-8 rounded shadow text-lg flex items-center">
+                            Submit <i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Reference Panel (Hidden by default on mobile) -->
+            <div id="ref-panel" class="hidden md:flex w-full md:w-1/3 bg-white border-l border-slate-200 flex-col relative z-20 shadow-xl transition-all duration-300 transform translate-x-full md:translate-x-0 absolute md:relative h-full right-0">
+                <div class="bg-blue-900 text-white p-3 flex justify-between items-center">
+                    <h3 class="font-bold"><i class="fas fa-database mr-2"></i>Geological Features Data</h3>
+                    <button onclick="toggleReference()" class="md:hidden text-white"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="flex-1 overflow-auto p-4">
+                    <table class="ref-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Class</th>
+                                <th>Movement Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ref-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <div class="mt-4 text-xs text-gray-500 italic p-2 bg-gray-100 border rounded">
+                        *Source: Table 1 - Geological Features and Tectonic Plate Dynamics
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: REPORT -->
+    <div id="screen-report" class="glass-panel hidden p-8 h-[95vh] overflow-y-auto slide-up">
+        <div id="report-content">
+            <div class="border-b-4 border-slate-800 pb-6 mb-8 text-center">
+                <h1 class="text-4xl font-bold text-slate-900 uppercase">Grading Report</h1>
+                <p class="text-xl text-gray-600">Earth Geology Assessment</p>
+                
+                <div class="flex justify-between items-center mt-6 bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <div class="text-left">
+                        <p class="text-xs text-gray-500 uppercase">Student Name</p>
+                        <p class="text-2xl font-bold text-slate-900" id="rpt-name">-</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 uppercase">Final Score</p>
+                        <p class="text-5xl font-bold text-blue-900" id="rpt-score">0/20</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-700 mb-4 text-center">Topic Proficiency</h4>
+                    <canvas id="scoreChart"></canvas>
+                </div>
+                <!-- Feedback -->
+                <div class="space-y-4">
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded shadow-sm">
+                        <h4 class="font-bold text-emerald-800 text-lg"><i class="fas fa-check-circle mr-2"></i>Strengths</h4>
+                        <p id="txt-strengths" class="text-emerald-900 mt-2">Analyzing...</p>
+                    </div>
+                    <div class="bg-rose-50 border-l-4 border-rose-500 p-6 rounded shadow-sm">
+                        <h4 class="font-bold text-rose-800 text-lg"><i class="fas fa-exclamation-triangle mr-2"></i>Areas for Improvement</h4>
+                        <p id="txt-weakness" class="text-rose-900 mt-2">Analyzing...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Table (Hidden for Export) -->
+            <div class="hidden"><table id="export-table"></table></div>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-8 no-print pb-8">
+            <button onclick="downloadWord()" class="btn py-4 px-8 rounded shadow-lg bg-blue-900">
+                <i class="fas fa-file-word mr-2"></i> Download Grading Report
+            </button>
+            <button onclick="location.reload()" class="bg-gray-600 text-white py-4 px-8 rounded hover:bg-gray-700 transition font-bold font-serif uppercase">
+                New Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+        // --- DATASET: 20 Questions (Mix of Flashcards & Table Analysis) ---
+        const examQuestions = [
+            // Flashcard Recall
+            { q: "What term describes the natural features found on the Earth's surface, such as mountains or valleys?", a: "Landforms", cat: "Definitions" },
+            { q: "Which landmasses are defined as the largest types of landforms in the world?", a: "Continents", cat: "Definitions" },
+            { q: "The acronym SIAL refers to which two elements found in the continental crust?", a: "Silicon and aluminium", cat: "Chemistry" },
+            { q: "The acronym SIMA refers to which two elements found in the oceanic crust?", a: "Silicon and magnesium", cat: "Chemistry" },
+            { q: "Which specific layer of the Earth is the thinnest?", a: "Oceanic crust", cat: "Earth Layers" },
+            { q: "What is the name for the hot molten rock found in the upper mantle?", a: "Magma", cat: "Earth Layers" },
+            { q: "What is the primary consequence of magma flow in the upper mantle?", a: "Movement of tectonic plates", cat: "Tectonics" },
+            { q: "Which supercontinent broke up approximately 750 million years ago?", a: "Rodinia", cat: "History" },
+            { q: "How long did it take for volcanic $CO_{2}$ to melt the ice of Snowball Earth?", a: "4 to 6 million years", cat: "History" },
+            { q: "The Earth's core reaches a maximum thickness of approximately _____ km.", a: "3470", cat: "Earth Layers" },
+            
+            // Data Analysis (Based on Table 1)
+            { q: "According to the Reference Data, at what speed does the South American Plate move per year?", a: "10 cm", cat: "Data Analysis" },
+            { q: "Which tectonic plate is currently colliding with the Eurasian Plate to form the Himalayas?", a: "Indian Plate", cat: "Tectonics" },
+            { q: "Based on the data, the San Andreas Fault shifts laterally at approximately _____ cm per year.", a: "3-5", cat: "Data Analysis" },
+            { q: "Which feature is formed by a divergent boundary between South America and Africa?", a: "Mid-Atlantic Ridge", cat: "Landforms" },
+            { q: "According to the Reference Data, Mount Everest grows at a rate of _____ cm per year.", a: "1", cat: "Data Analysis" },
+            { q: "The Isthmus of Panama connects which two larger landmasses?", a: "North America and South America", cat: "Geography" },
+            { q: "What percentage of the Earth is covered by Oceans according to the Reference Data?", a: "70%", cat: "Geography" },
+            { q: "Identify the formation process for a Plateau.", a: "Volcanic activity or magma pressure", cat: "Geology" },
+            { q: "Which body of water flows due to gravity from high ground to lower ground?", a: "River", cat: "Definitions" },
+            { q: "According to the Reference Data, Continents move at a rate between 2.5 to _____ cm per year.", a: "10", cat: "Data Analysis" }
+        ];
+
+        // Reference Table Data (from CSV)
+        const referenceData = [
+            { feat: "South American Plate", class: "Tectonic Plate", rate: "10 cm/year" },
+            { feat: "Indian Plate", class: "Tectonic Plate", rate: "1 cm/year (Everest growth)" },
+            { feat: "San Andreas Fault", class: "Transform Boundary", rate: "3-5 cm/year" },
+            { feat: "Mid-Atlantic Ridge", class: "Underwater Mountain", rate: "2.5-5 cm/year" },
+            { feat: "Continent", class: "Landform", rate: "2.5-10 cm/year" },
+            { feat: "Mountain", class: "Landform", rate: "Varies (Everest 1 cm/yr)" },
+            { feat: "Peninsula", class: "Landform", rate: "2.5-10 cm/year" },
+            { feat: "Isthmus", class: "Landform", rate: "2.5-10 cm/year" },
+            { feat: "Ocean", class: "Body of Water", rate: "Water moves via currents" },
+            { feat: "River", class: "Body of Water", rate: "Variable flow velocity" }
+        ];
+
+        // --- STATE ---
+        let currentQ = 0;
+        let userAnswers = new Array(examQuestions.length).fill(null);
+        let globalTime = 900; // 15 mins
+        let qTime = 0;
+        let globalInt, qInt;
+
+        // --- INIT ---
+        function initRefTable() {
+            const tbody = document.getElementById('ref-table-body');
+            referenceData.forEach(row => {
+                tbody.innerHTML += `<tr><td class="font-bold">${row.feat}</td><td>${row.class}</td><td>${row.rate}</td></tr>`;
+            });
+        }
+
+        function startExam() {
+            const name = document.getElementById('studentName').value;
+            const id = document.getElementById('studentID').value;
+            if(!name || !id) { alert("Please enter Student Name and Number."); return; }
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-exam').classList.remove('hidden');
+            document.getElementById('screen-exam').classList.add('flex');
+            
+            initRefTable();
+            startGlobalTimer();
+            loadQuestion(0);
+        }
+
+        // --- QUESTION LOGIC ---
+        function loadQuestion(index) {
+            currentQ = index;
+            const qData = examQuestions[index];
+
+            // UI
+            document.getElementById('q-current').innerText = index + 1;
+            document.getElementById('q-text').innerText = qData.q;
+            document.getElementById('q-category').innerText = qData.cat;
+            document.getElementById('answer-input').value = "";
+            document.getElementById('answer-input').focus();
+            
+            MathJax.typesetPromise(); // Render chemical formulas
+
+            // Timer (45s per Q)
+            startQuestionTimer(45);
+        }
+
+        function nextQuestion() {
+            const input = document.getElementById('answer-input');
+            userAnswers[currentQ] = input.value.trim() || "Skipped";
+
+            if(currentQ < examQuestions.length - 1) {
+                loadQuestion(currentQ + 1);
+            } else {
+                finishExam();
+            }
+        }
+
+        function toggleReference() {
+            const panel = document.getElementById('ref-panel');
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('translate-x-full'); // Mobile animation
+        }
+
+        // --- TIMERS ---
+        function startGlobalTimer() {
+            globalInt = setInterval(() => {
+                globalTime--;
+                const m = Math.floor(globalTime / 60).toString().padStart(2, '0');
+                const s = (globalTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-global').innerText = `${m}:${s}`;
+                if(globalTime <= 0) finishExam();
+            }, 1000);
+        }
+
+        function startQuestionTimer(duration) {
+            clearInterval(qInt);
+            qTime = duration;
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = '100%';
+            bar.classList.remove('timer-critical');
+            document.getElementById('timer-q').innerText = `00:${duration}`;
+
+            qInt = setInterval(() => {
+                qTime--;
+                const m = Math.floor(qTime / 60).toString().padStart(2,'0');
+                const s = (qTime % 60).toString().padStart(2,'0');
+                document.getElementById('timer-q').innerText = `${m}:${s}`;
+
+                const pct = (qTime / duration) * 100;
+                bar.style.width = `${pct}%`;
+                if(qTime < 10) bar.classList.add('timer-critical');
+
+                if(qTime <= 0) {
+                    clearInterval(qInt);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function finishExam() {
+            clearInterval(globalInt);
+            clearInterval(qInt);
+            // Save last answer
+            if(!userAnswers[currentQ]) userAnswers[currentQ] = document.getElementById('answer-input').value.trim() || "Skipped";
+
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('screen-report').classList.remove('hidden');
+            calculateResults();
+        }
+
+        // --- GRADING ---
+        function calculateResults() {
+            document.getElementById('rpt-name').innerText = document.getElementById('studentName').value;
+            let score = 0;
+            const catStats = {};
+
+            userAnswers.forEach((ans, i) => {
+                const q = examQuestions[i];
+                if(!catStats[q.cat]) catStats[q.cat] = { correct: 0, total: 0 };
+                catStats[q.cat].total++;
+
+                // Fuzzy Match
+                const cleanUser = ans.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const cleanKey = q.a.toLowerCase().replace(/[^a-z0-9]/g, '');
+                
+                let isCorrect = false;
+                if(cleanUser === cleanKey) isCorrect = true;
+                else if(cleanUser.length > 2 && cleanKey.includes(cleanUser)) isCorrect = true;
+                else if(cleanKey.length > 2 && cleanUser.includes(cleanKey)) isCorrect = true;
+
+                if(isCorrect) {
+                    score++;
+                    catStats[q.cat].correct++;
+                }
+            });
+
+            document.getElementById('rpt-score').innerText = `${score}/${examQuestions.length}`;
+
+            // Chart
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(catStats),
+                    datasets: [{
+                        label: 'Proficiency %',
+                        data: Object.keys(catStats).map(k => (catStats[k].correct / catStats[k].total) * 100),
+                        backgroundColor: '#d97706',
+                        borderRadius: 4
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            // Feedback
+            const pct = (score / examQuestions.length) * 100;
+            const strEl = document.getElementById('txt-strengths');
+            const wkEl = document.getElementById('txt-weakness');
+
+            if(pct > 80) strEl.innerText = "Excellent data interpretation and recall skills.";
+            else strEl.innerText = "Good foundation, continue reviewing the reference table.";
+
+            // Find weakest category
+            let weakest = Object.keys(catStats).reduce((a, b) => catStats[a].correct/catStats[a].total < catStats[b].correct/catStats[b].total ? a : b);
+            wkEl.innerText = `Focus review on: ${weakest}.`;
+        }
+
+        // --- EXPORT ---
+        function downloadWord() {
+            const name = document.getElementById('studentName').value;
+            const score = document.getElementById('rpt-score').innerText;
+
+            let rows = '';
+            userAnswers.forEach((ans, i) => {
+                const q = examQuestions[i];
+                const cleanUser = ans.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const cleanKey = q.a.toLowerCase().replace(/[^a-z0-9]/g, '');
+                let isCorrect = (cleanUser === cleanKey || (cleanUser.length > 2 && cleanKey.includes(cleanUser)));
+
+                rows += `
+                    <tr>
+                        <td style="border:1px solid #000; padding:5px;">${i+1}</td>
+                        <td style="border:1px solid #000; padding:5px;">${q.cat}</td>
+                        <td style="border:1px solid #000; padding:5px;">${q.q}</td>
+                        <td style="border:1px solid #000; padding:5px;">${q.a}</td>
+                        <td style="border:1px solid #000; padding:5px; color:${isCorrect?'green':'red'}">${ans}</td>
+                    </tr>`;
+            });
+
+            const html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Report</title>
+                <style>body{font-family:'Times New Roman';} table{width:100%; border-collapse:collapse;}</style>
+                </head><body>
+                <h1>Earth Geology Exam Report</h1>
+                <p><strong>Student:</strong> ${name}</p>
+                <p><strong>Score:</strong> ${score}</p>
+                <table style="margin-top:20px;">
+                    <tr style="background:#eee;"><th>#</th><th>Category</th><th>Question</th><th>Correct Answer</th><th>Student Answer</th></tr>
+                    ${rows}
+                </table></body></html>
+            `;
+
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Geology_Report_${name}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
